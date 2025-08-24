@@ -1,6 +1,6 @@
 { stdenv, lib, patchelfUnstable
 , perl, gcc, llvm_39
-, ncurses6, ncurses5, gmp, glibc, libiconv, elfutils
+, ncurses6, ncurses5, gmp, glibc, libiconv, elfutils, python3
 }: { bindistTarball, ncursesVersion }:
 
 # Prebuilt only does native
@@ -32,7 +32,7 @@ let
       helper = stdenv.mkDerivation {
         name = "bindist-version";
         src = bindistTarball;
-        nativeBuildInputs = [ gcc perl elfutils ];
+        nativeBuildInputs = [ gcc perl elfutils python3 ];
         postUnpack = ''
           patchShebangs ghc*/utils/
           patchShebangs ghc*/configure
@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
 
   src = bindistTarball;
 
-  nativeBuildInputs = [ perl elfutils ];
+  nativeBuildInputs = [ perl elfutils python3 ];
   buildInputs = stdenv.lib.optionals (stdenv.targetPlatform.isAarch32 || stdenv.targetPlatform.isAarch64) [ llvm_39 elfutils ]
                 ++ [ gmp ];
 
